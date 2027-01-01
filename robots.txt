@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lhaifeng424-blip.github.io/otter-ledger-docs/sitemap.xml

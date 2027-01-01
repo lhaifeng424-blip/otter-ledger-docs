@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://lhaifeng424-blip.github.io/otter-ledger-docs/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lhaifeng424-blip.github.io/otter-ledger-docs/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://lhaifeng424-blip.github.io/otter-ledger-docs/zh/"/>
+  </url>
+  <url>
+    <loc>https://lhaifeng424-blip.github.io/otter-ledger-docs/zh/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lhaifeng424-blip.github.io/otter-ledger-docs/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://lhaifeng424-blip.github.io/otter-ledger-docs/zh/"/>
+  </url>
+  <url>
+    <loc>https://lhaifeng424-blip.github.io/otter-ledger-docs/guides/usdc-invoicing.html</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://lhaifeng424-blip.github.io/otter-ledger-docs/guides/qbo-xero-reconciliation.html</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://lhaifeng424-blip.github.io/otter-ledger-docs/guides/security-privacy.html</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+</urlset>

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Otter Ledger Docs | USDC & USDT Invoice Reconciliation</title>
+  <meta name="description" content="Public documentation for Otter Ledger, a local-first USDC and USDT invoice ledger for Base, Ethereum, Arbitrum, Optimism, Polygon, and Solana.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://lhaifeng424-blip.github.io/otter-ledger-docs/">
+  <link rel="alternate" hreflang="en" href="https://lhaifeng424-blip.github.io/otter-ledger-docs/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://lhaifeng424-blip.github.io/otter-ledger-docs/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://lhaifeng424-blip.github.io/otter-ledger-docs/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Otter Ledger Docs">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Otter Ledger Docs | USDC & USDT Invoice Reconciliation">
+  <meta property="og:description" content="Public documentation for Otter Ledger, a local-first USDC and USDT invoice ledger for Base, Ethereum, Arbitrum, Optimism, Polygon, and Solana.">
+  <meta property="og:url" content="https://lhaifeng424-blip.github.io/otter-ledger-docs/">
+  <meta property="og:image" content="https://otter-books-app.apps.grok.bot/otter-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Otter Ledger Docs | USDC & USDT Invoice Reconciliation">
+  <meta name="twitter:description" content="Public documentation for Otter Ledger, a local-first USDC and USDT invoice ledger for Base, Ethereum, Arbitrum, Optimism, Polygon, and Solana.">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap brand">
+  <strong><a href="">Otter Ledger Docs</a></strong>
+  <nav>
+    <a href="guides/usdc-invoicing.html">Invoicing</a>
+    <a href="guides/qbo-xero-reconciliation.html">QBO &amp; Xero</a>
+    <a href="guides/security-privacy.html">Security</a>
+    <a href="zh/">中文</a>
+    <a href="https://otter-books-app.apps.grok.bot">Open app</a>
+  </nav>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <h1>Otter Ledger documentation</h1>
+    <p class="lede">Guides for freelancers who invoice in USDC or USDT and match payments on Base, Ethereum, Arbitrum, Optimism, Polygon, and Solana.</p>
+    <div class="actions">
+      <a class="btn" href="https://otter-books-app.apps.grok.bot">Open Otter Ledger</a>
+      <a class="btn secondary" href="guides/usdc-invoicing.html">Read the invoicing guide</a>
+    </div>
+  </section>
+  <p class="note">This is the official public documentation site. Otter Ledger itself is a proprietary web app. These pages and templates do not include application source code.</p>
+  <div class="grid">
+    <article class="card">
+      <h2>USDC / USDT invoicing</h2>
+      <p>What to put on a stablecoin invoice, how to record the chain, and how to handle partial payments.</p>
+      <p><a href="guides/usdc-invoicing.html">Web guide</a> · <a href="guides/usdc-invoicing-guide.md">Markdown</a></p>
+    </article>
+    <article class="card">
+      <h2>QuickBooks Online &amp; Xero</h2>
+      <p>Prepare invoice exports, and keep credit memos, partial payments, and network fees separate.</p>
+      <p><a href="guides/qbo-xero-reconciliation.html">Web guide</a> · <a href="guides/qbo-xero-reconciliation.md">Markdown</a></p>
+    </article>
+    <article class="card">
+      <h2>Security &amp; privacy</h2>
+      <p>Local IndexedDB storage, third-party RPC and price APIs, backups, and Pro signature checks.</p>
+      <p><a href="guides/security-privacy.html">Web guide</a> · <a href="guides/security-and-privacy.md">Markdown</a></p>
+    </article>
+  </div>
+  <section>
+    <h2>Product summary</h2>
+    <ul class="clean">
+      <li>Local-first web app, installable PWA, and browser extension.</li>
+      <li>Chains: Base, Ethereum, Arbitrum, Optimism, Polygon, and Solana, for USDC and USDT.</li>
+      <li>Free: Demo Sandbox and 3 formal invoices.</li>
+      <li>Pro Lifetime: one-time 5.99 USDC on Base. All sales are final and non-refundable.</li>
+      <li>Pro activation uses the Base transaction hash and an off-chain personal_sign from the paying EOA wallet.</li>
+      <li>PDF invoices with built-in CJK fonts, QuickBooks Online and Xero CSV exports, Excel, and an annual tax ZIP.</li>
+      <li>Configurable IANA tax-year timezone, default UTC, including America/New_York, Asia/Shanghai, and Europe/Berlin.</li>
+      <li>Multi-tab concurrency write lock for ledger writes.</li>
+    </ul>
+  </section>
+  <section>
+    <h2>Fictional sample CSV templates</h2>
+    <p class="note fictional"><strong>Example / Fictional Sample Data.</strong> These files do not describe real clients or payments.</p>
+    <ul class="clean">
+      <li><a href="templates/sample-qbo-invoices-fictional.csv">QuickBooks Online invoices sample</a></li>
+      <li><a href="templates/sample-qbo-credit-memos-fictional.csv">QuickBooks Online credit memos sample</a></li>
+      <li><a href="templates/sample-xero-invoices-fictional.csv">Xero sales invoices sample</a></li>
+    </ul>
+  </section>
+  <section>
+    <h2>Privacy</h2>
+    <p>Ledger data is stored locally in browser IndexedDB and is not uploaded to our servers; on-chain transaction sync and fiat rate lookups connect to third-party RPC and price APIs.</p>
+    <p><a href="zh/">中文概览</a> · <a href="https://github.com/lhaifeng424-blip/otter-ledger-docs">Repository</a></p>
+  </section>
+</main>
+<footer class="site"><div class="wrap">
+  <p>Otter Ledger（水獭账本） public documentation. This site does not contain application source code.</p>
+  <p>Ledger data is stored locally in browser IndexedDB and is not uploaded to our servers; on-chain transaction sync and fiat rate lookups connect to third-party RPC and price APIs.</p>
+  <p><a href="https://otter-books-app.apps.grok.bot/security">Security</a> · <a href="https://otter-books-app.apps.grok.bot/privacy">Privacy</a> · <a href="https://otter-books-app.apps.grok.bot/terms">Terms</a> · <a href="mailto:qiao79733767@163.com">qiao79733767@163.com</a> · <a href="">Docs home</a></p>
+</div></footer>
+</body>
+</html>
