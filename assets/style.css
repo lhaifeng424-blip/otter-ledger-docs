@@ -1,0 +1,77 @@
+:root {
+  --ink: #1c1917;
+  --muted: #57534e;
+  --line: #e7e5e4;
+  --paper: #fafaf9;
+  --card: #ffffff;
+  --accent: #0f766e;
+  --accent-ink: #115e59;
+  --warn: #9a3412;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: "Segoe UI", "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.6;
+}
+a { color: var(--accent-ink); }
+a:hover { color: var(--accent); }
+.wrap { width: min(980px, calc(100% - 32px)); margin: 0 auto; }
+header.site {
+  background: #134e4a;
+  color: white;
+  padding: 18px 0;
+}
+header.site a { color: #ccfbf1; }
+.brand { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; flex-wrap: wrap; }
+.brand strong { font-size: 1.15rem; letter-spacing: 0.01em; }
+nav { display: flex; gap: 14px; flex-wrap: wrap; }
+.hero { padding: 42px 0 18px; }
+.hero h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.2; margin: 0 0 12px; }
+.lede { font-size: 1.12rem; color: var(--muted); max-width: 70ch; }
+.actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
+.btn {
+  display: inline-block;
+  background: var(--accent);
+  color: white;
+  text-decoration: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+.btn.secondary { background: white; color: var(--accent-ink); border: 1px solid #99f6e4; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin: 22px 0 36px; }
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px 18px;
+}
+.card h2, .card h3 { margin-top: 0; }
+main { padding-bottom: 48px; }
+article h1 { line-height: 1.25; }
+article h2 { margin-top: 1.8em; }
+table { width: 100%; border-collapse: collapse; background: white; margin: 16px 0; }
+th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+th { background: #f5f5f4; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.92em; }
+.note {
+  border-left: 4px solid var(--accent);
+  background: #f0fdfa;
+  padding: 10px 14px;
+  margin: 16px 0;
+}
+.fictional {
+  border-left-color: var(--warn);
+  background: #fff7ed;
+}
+footer.site {
+  border-top: 1px solid var(--line);
+  padding: 22px 0 36px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+ul.clean { padding-left: 1.2em; }
