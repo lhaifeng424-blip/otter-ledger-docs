@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Security and Privacy | Otter Ledger</title>
+  <meta name="description" content="How Otter Ledger stores ledger data in browser IndexedDB, and how on-chain sync and fiat rate lookups connect to third-party RPC and price APIs.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://lhaifeng424-blip.github.io/otter-ledger-docs/guides/security-privacy.html">
+  <link rel="alternate" hreflang="en" href="https://lhaifeng424-blip.github.io/otter-ledger-docs/guides/security-privacy.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://lhaifeng424-blip.github.io/otter-ledger-docs/zh/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Otter Ledger Docs">
+  <meta property="og:title" content="Security and Privacy | Otter Ledger">
+  <meta property="og:description" content="How Otter Ledger stores ledger data in browser IndexedDB, and how on-chain sync and fiat rate lookups connect to third-party RPC and price APIs.">
+  <meta property="og:url" content="https://lhaifeng424-blip.github.io/otter-ledger-docs/guides/security-privacy.html">
+  <meta property="og:image" content="https://otter-books-app.apps.grok.bot/otter-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Security and Privacy | Otter Ledger">
+  <meta name="twitter:description" content="How Otter Ledger stores ledger data in browser IndexedDB, and how on-chain sync and fiat rate lookups connect to third-party RPC and price APIs.">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap brand">
+  <strong><a href="../">Otter Ledger Docs</a></strong>
+  <nav>
+    <a href="usdc-invoicing.html">Invoicing</a>
+    <a href="qbo-xero-reconciliation.html">QBO &amp; Xero</a>
+    <a href="security-privacy.html">Security</a>
+    <a href="../zh/">中文</a>
+    <a href="https://otter-books-app.apps.grok.bot">Open app</a>
+  </nav>
+</div></header>
+<main class="wrap">
+<article>
+
+  <h1>Security and privacy</h1>
+  <p>Markdown version: <a href="security-and-privacy.md">security-and-privacy.md</a></p>
+  <p>Otter Ledger is a local-first web app for USDC and USDT invoice reconciliation. It can be installed as a PWA and is available as a browser extension.</p>
+  <p>Official pages: <a href="https://otter-books-app.apps.grok.bot/security">Security</a>, <a href="https://otter-books-app.apps.grok.bot/privacy">Privacy</a>, <a href="https://otter-books-app.apps.grok.bot/terms">Terms</a>.</p>
+
+  <h2>Where ledger data is stored</h2>
+  <p>Ledger data is stored locally in browser IndexedDB and is not uploaded to our servers; on-chain transaction sync and fiat rate lookups connect to third-party RPC and price APIs.</p>
+  <ul>
+    <li>Invoices, clients, wallets, transactions, expenses, and audit history stay in IndexedDB for that app or extension.</li>
+    <li>The web app and the browser extension keep separate local storage. Move data with a backup file.</li>
+    <li>No account is required to keep books.</li>
+    <li>Chain sync asks third-party RPC services for public transaction data. Fiat conversion asks third-party price APIs for rates.</li>
+  </ul>
+  <p>Those third-party requests are not an upload of your ledger to Otter Ledger's servers. They are still network requests. After the app is loaded, viewing existing records and exporting files can work offline. New chain sync, new rate lookups, and first-time Pro activation need a network connection.</p>
+
+  <h2>What the app does not ask for</h2>
+  <p>Bookkeeping uses public receiving addresses. Otter Ledger does not ask for a private key, a seed phrase, a token approval, or an on-chain transfer signature for bookkeeping.</p>
+  <p>Pro is a one-time purchase of 5.99 USDC on Base. To prove that the Base transaction belongs to the paying wallet, the app asks that EOA wallet for an off-chain <code>personal_sign</code> message. The signature has no gas cost and does not grant spending authority. All Pro sales are final and non-refundable.</p>
+
+  <h2>Backups</h2>
+  <p>You can export a password-encrypted backup using AES-256-GCM, or a plain JSON snapshot. Export backups regularly. Clearing browser data, removing the extension, losing a device, or switching browsers can remove the local ledger.</p>
+
+  <h2>Multiple tabs</h2>
+  <p>If the ledger is open in more than one tab, writes are coordinated with a browser lock. Avoid editing the same invoice in two tabs at once.</p>
+
+  <h2>Tax-year timezone</h2>
+  <p>The tax-year timezone is a configurable IANA timezone. The default is UTC. Changing it changes which tax year a payment near a year boundary belongs to. It does not change where the ledger is stored.</p>
+
+  <h2>This repository</h2>
+  <p>This repository contains public documentation and fictional sample CSV files only. It does not contain Otter Ledger application source code. Sample files are labeled Example / Fictional Sample Data.</p>
+  <p>Support: <a href="mailto:qiao79733767@163.com">qiao79733767@163.com</a>. This page is not a security audit or certification.</p>
+
+</article>
+</main>
+<footer class="site"><div class="wrap">
+  <p>Otter Ledger（水獭账本） public documentation. This site does not contain application source code.</p>
+  <p>Ledger data is stored locally in browser IndexedDB and is not uploaded to our servers; on-chain transaction sync and fiat rate lookups connect to third-party RPC and price APIs.</p>
+  <p><a href="https://otter-books-app.apps.grok.bot/security">Security</a> · <a href="https://otter-books-app.apps.grok.bot/privacy">Privacy</a> · <a href="https://otter-books-app.apps.grok.bot/terms">Terms</a> · <a href="mailto:qiao79733767@163.com">qiao79733767@163.com</a> · <a href="../">Docs home</a></p>
+</div></footer>
+</body>
+</html>

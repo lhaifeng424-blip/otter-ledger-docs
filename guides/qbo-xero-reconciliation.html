@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QuickBooks Online & Xero Stablecoin Reconciliation | Otter Ledger</title>
+  <meta name="description" content="Prepare multi-chain USDC and USDT invoices for QuickBooks Online and Xero, and keep partial payments, network fees, and credit memos separate.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://lhaifeng424-blip.github.io/otter-ledger-docs/guides/qbo-xero-reconciliation.html">
+  <link rel="alternate" hreflang="en" href="https://lhaifeng424-blip.github.io/otter-ledger-docs/guides/qbo-xero-reconciliation.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://lhaifeng424-blip.github.io/otter-ledger-docs/zh/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Otter Ledger Docs">
+  <meta property="og:title" content="QuickBooks Online & Xero Stablecoin Reconciliation | Otter Ledger">
+  <meta property="og:description" content="Prepare multi-chain USDC and USDT invoices for QuickBooks Online and Xero, and keep partial payments, network fees, and credit memos separate.">
+  <meta property="og:url" content="https://lhaifeng424-blip.github.io/otter-ledger-docs/guides/qbo-xero-reconciliation.html">
+  <meta property="og:image" content="https://otter-books-app.apps.grok.bot/otter-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="QuickBooks Online & Xero Stablecoin Reconciliation | Otter Ledger">
+  <meta name="twitter:description" content="Prepare multi-chain USDC and USDT invoices for QuickBooks Online and Xero, and keep partial payments, network fees, and credit memos separate.">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap brand">
+  <strong><a href="../">Otter Ledger Docs</a></strong>
+  <nav>
+    <a href="usdc-invoicing.html">Invoicing</a>
+    <a href="qbo-xero-reconciliation.html">QBO &amp; Xero</a>
+    <a href="security-privacy.html">Security</a>
+    <a href="../zh/">中文</a>
+    <a href="https://otter-books-app.apps.grok.bot">Open app</a>
+  </nav>
+</div></header>
+<main class="wrap">
+<article>
+
+  <h1>QuickBooks Online and Xero reconciliation</h1>
+  <p>Markdown version: <a href="qbo-xero-reconciliation.md">qbo-xero-reconciliation.md</a></p>
+  <p>This guide explains how to prepare USDC and USDT invoice records for QuickBooks Online and Xero, and how to keep partial payments, network fees, and credit memos out of the wrong import file.</p>
+  <p class="note fictional"><strong>Example / Fictional Sample Data.</strong> The sample CSV files linked below are fictional.</p>
+
+  <h2>Before you export</h2>
+  <ol>
+    <li>Match each invoice to the chain, token, and transaction hash of the payment.</li>
+    <li>Decide the tax-year timezone. The default is UTC. Other IANA zones include America/New_York, Asia/Shanghai, and Europe/Berlin.</li>
+    <li>Separate invoices, partial payments, network fees, and refunds or credit notes.</li>
+    <li>Confirm customer names, products, account codes, and tax rates in the destination organisation.</li>
+  </ol>
+  <p>QuickBooks Online invoice import cannot include negative charges such as discounts or credit memos. Credit memos belong in a separate file.</p>
+
+  <h2>Partial payments and network fees</h2>
+  <p>If a client pays part of an invoice, keep the invoice total as the amount billed, record the amount received, and leave the remaining balance open. Do not subtract gas from the invoice amount. Gas is typically paid in ETH, POL, or SOL and should be listed separately.</p>
+
+  <h2>Credit memos and credit notes</h2>
+  <p>An on-chain refund means money was sent back. An off-chain credit note is a reduction agreed without a matching on-chain return. Otter Ledger exports QuickBooks credit memos separately from invoices. Xero credit notes are kept out of the sales invoice file. In the Otter Ledger Xero export, credit notes use a negative unit amount in their own file.</p>
+
+  <h2>QuickBooks Online columns</h2>
+  <p>Invoice export columns:</p>
+  <p><code>*InvoiceNo,*Customer,*InvoiceDate,*DueDate,Terms,Location,Memo,Item(Product/Service),ItemDescription,ItemQuantity,ItemRate,*ItemAmount,ItemTaxCode,ItemTaxAmount,Currency</code></p>
+  <p>Dates use <strong>MM/DD/YYYY</strong>.</p>
+  <p>Credit memo columns:</p>
+  <p><code>*CreditMemoNo,*Customer,*CreditMemoDate,Memo,Item(Product/Service),ItemDescription,ItemQuantity,ItemRate,*ItemAmount,Currency</code></p>
+  <ul>
+    <li><a href="../templates/sample-qbo-invoices-fictional.csv">Fictional QuickBooks invoice sample</a></li>
+    <li><a href="../templates/sample-qbo-credit-memos-fictional.csv">Fictional QuickBooks credit memo sample</a></li>
+  </ul>
+
+  <h2>Xero columns</h2>
+  <p>Sales invoice export columns:</p>
+  <p><code>*ContactName,EmailAddress,POAddressLine1,POAddressLine2,POAddressLine3,POAddressLine4,POCity,PORegion,POPostalCode,POCountry,*InvoiceNumber,Reference,*InvoiceDate,*DueDate,Total,InventoryItemCode,*Description,*Quantity,*UnitAmount,Discount,*AccountCode,*TaxType,TaxAmount,TrackingName1,TrackingOption1,TrackingName2,TrackingOption2,Currency,BrandingTheme</code></p>
+  <p>The Otter Ledger Xero export writes dates as <strong>ISO YYYY-MM-DD</strong>. Xero organisations may expect a different date order. Choose the matching date format on import and review the drafts before approval.</p>
+  <p>Account codes and tax type names must match your Xero organisation exactly.</p>
+  <p><a href="../templates/sample-xero-invoices-fictional.csv">Fictional Xero invoice sample</a></p>
+
+  <h2>Suggested routine</h2>
+  <ol>
+    <li>Export invoices for the period.</li>
+    <li>Export credit memos or credit notes separately.</li>
+    <li>Compare invoice totals with matched on-chain receipts.</li>
+    <li>List partial payments, overpayments, and network fees separately.</li>
+    <li>Import invoices, then import or enter credit memos and credit notes separately.</li>
+    <li>Keep the annual tax ZIP and an encrypted backup with the accountant pack.</li>
+  </ol>
+
+  <h2>Privacy</h2>
+  <p>Ledger data is stored locally in browser IndexedDB and is not uploaded to our servers; on-chain transaction sync and fiat rate lookups connect to third-party RPC and price APIs.</p>
+  <p>This guide is not accounting, tax, or legal advice. Support: <a href="mailto:qiao79733767@163.com">qiao79733767@163.com</a></p>
+
+</article>
+</main>
+<footer class="site"><div class="wrap">
+  <p>Otter Ledger（水獭账本） public documentation. This site does not contain application source code.</p>
+  <p>Ledger data is stored locally in browser IndexedDB and is not uploaded to our servers; on-chain transaction sync and fiat rate lookups connect to third-party RPC and price APIs.</p>
+  <p><a href="https://otter-books-app.apps.grok.bot/security">Security</a> · <a href="https://otter-books-app.apps.grok.bot/privacy">Privacy</a> · <a href="https://otter-books-app.apps.grok.bot/terms">Terms</a> · <a href="mailto:qiao79733767@163.com">qiao79733767@163.com</a> · <a href="../">Docs home</a></p>
+</div></footer>
+</body>
+</html>

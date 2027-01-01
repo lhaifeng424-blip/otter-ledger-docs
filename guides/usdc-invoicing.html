@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>USDC/USDT Invoicing Guide for Web3 Freelancers | Otter Ledger</title>
+  <meta name="description" content="How to invoice in USDC or USDT across Base, Ethereum, Arbitrum, Optimism, Polygon, and Solana, and match payments to invoices.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://lhaifeng424-blip.github.io/otter-ledger-docs/guides/usdc-invoicing.html">
+  <link rel="alternate" hreflang="en" href="https://lhaifeng424-blip.github.io/otter-ledger-docs/guides/usdc-invoicing.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://lhaifeng424-blip.github.io/otter-ledger-docs/zh/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Otter Ledger Docs">
+  <meta property="og:title" content="USDC/USDT Invoicing Guide for Web3 Freelancers | Otter Ledger">
+  <meta property="og:description" content="How to invoice in USDC or USDT across Base, Ethereum, Arbitrum, Optimism, Polygon, and Solana, and match payments to invoices.">
+  <meta property="og:url" content="https://lhaifeng424-blip.github.io/otter-ledger-docs/guides/usdc-invoicing.html">
+  <meta property="og:image" content="https://otter-books-app.apps.grok.bot/otter-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="USDC/USDT Invoicing Guide for Web3 Freelancers | Otter Ledger">
+  <meta name="twitter:description" content="How to invoice in USDC or USDT across Base, Ethereum, Arbitrum, Optimism, Polygon, and Solana, and match payments to invoices.">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap brand">
+  <strong><a href="../">Otter Ledger Docs</a></strong>
+  <nav>
+    <a href="usdc-invoicing.html">Invoicing</a>
+    <a href="qbo-xero-reconciliation.html">QBO &amp; Xero</a>
+    <a href="security-privacy.html">Security</a>
+    <a href="../zh/">中文</a>
+    <a href="https://otter-books-app.apps.grok.bot">Open app</a>
+  </nav>
+</div></header>
+<main class="wrap">
+<article>
+
+  <h1>USDC and USDT invoicing guide for Web3 freelancers</h1>
+  <p>Markdown version: <a href="usdc-invoicing-guide.md">usdc-invoicing-guide.md</a></p>
+  <p>This guide is for freelancers, studios, and bookkeepers who bill clients in <strong>USDC</strong> or <strong>USDT</strong> and receive payment on more than one chain. Otter Ledger supports Base, Ethereum, Arbitrum, Optimism, Polygon, and Solana.</p>
+  <p><a href="https://otter-books-app.apps.grok.bot">Open Otter Ledger</a></p>
+
+  <h2>Why stablecoin invoices still need a ledger</h2>
+  <p>A stablecoin payment is easy to send and easy to lose track of later. Common problems include a client paying on a different chain, paying in two transfers, paying less or more than the invoice, network fees being mixed into invoice income, and a transaction hash living only in a chat thread.</p>
+  <p>A usable record ties together the invoice, the receiving address, the chain, the token, the transaction hash, and the amount actually received.</p>
+
+  <h2>What to put on a USDC or USDT invoice</h2>
+  <ol>
+    <li>Invoice number.</li>
+    <li>Client name.</li>
+    <li>Issue date and due date.</li>
+    <li>Amount and token, USDC or USDT.</li>
+    <li>The chain the client should use.</li>
+    <li>The public receiving address for that chain.</li>
+    <li>A note asking the client to send the transaction hash after paying.</li>
+  </ol>
+  <p>Do not put a private key, seed phrase, or wallet password on an invoice. A receiving address is public. A private key is not.</p>
+
+  <h2>Multi-chain checklist</h2>
+  <table>
+    <thead><tr><th>Chain</th><th>What to confirm</th></tr></thead>
+    <tbody>
+      <tr><td>Base</td><td>The address is the Base receiving address you intend to monitor, and the token is USDC or USDT.</td></tr>
+      <tr><td>Ethereum</td><td>The client understands Ethereum network fees can be higher than on L2 networks.</td></tr>
+      <tr><td>Arbitrum</td><td>The payment is on Arbitrum, not Ethereum mainnet, even if the address looks the same.</td></tr>
+      <tr><td>Optimism</td><td>The same address format as other EVM chains does not mean the same chain.</td></tr>
+      <tr><td>Polygon</td><td>Confirm Polygon, not another EVM network.</td></tr>
+      <tr><td>Solana</td><td>Solana addresses are not EVM addresses. Do not paste an EVM address into a Solana payment request.</td></tr>
+    </tbody>
+  </table>
+  <p>An EVM address can exist on several EVM chains. Record the chain with the transaction hash.</p>
+
+  <h2>Matching payments</h2>
+  <ol>
+    <li>Find transfers to the invoice receiving address.</li>
+    <li>Confirm the chain and the token.</li>
+    <li>Compare the received amount with the invoice amount.</li>
+    <li>If the amounts match, mark the invoice paid and keep the transaction hash.</li>
+    <li>If the received amount is smaller, record a partial payment and leave the unpaid balance open.</li>
+    <li>If the received amount is larger, record the invoice as paid and review the extra amount as an overpayment. Do not quietly increase invoice income.</li>
+    <li>If money is returned on-chain, record an on-chain refund.</li>
+    <li>If you agree a reduction without an on-chain return, record an off-chain credit note.</li>
+  </ol>
+  <p>Keep refunds and credit notes separate from the original invoice export.</p>
+
+  <h2>Network fees</h2>
+  <p>Gas is usually paid in the chain's native token, not in USDC or USDT. Keep gas separate from invoice income.</p>
+
+  <h2>Tax-year timezone</h2>
+  <p>Otter Ledger lets you choose an IANA timezone for the tax year. The default is <strong>UTC</strong>. Examples include America/New_York, Asia/Shanghai, and Europe/Berlin. A payment near midnight on 31 December can fall in different calendar years depending on the timezone. This setting is for record keeping. It is not tax advice.</p>
+
+  <h2>Exports</h2>
+  <ul>
+    <li>PDF invoices, including built-in CJK fonts.</li>
+    <li>QuickBooks Online invoice CSV, and a separate credit memo CSV.</li>
+    <li>Xero sales invoice CSV, with credit notes kept separate.</li>
+    <li>Excel and an annual tax ZIP.</li>
+  </ul>
+  <p>See <a href="qbo-xero-reconciliation.html">QuickBooks Online and Xero reconciliation</a>.</p>
+
+  <h2>Free tier and Pro</h2>
+  <p>Free use includes the Demo Sandbox and 3 formal invoices. Pro Lifetime is a one-time 5.99 USDC payment on Base. All sales are final and non-refundable. Activation uses the Base transaction hash and an off-chain <code>personal_sign</code> from the paying EOA wallet.</p>
+
+  <h2>Privacy</h2>
+  <p>Ledger data is stored locally in browser IndexedDB and is not uploaded to our servers; on-chain transaction sync and fiat rate lookups connect to third-party RPC and price APIs.</p>
+  <p><a href="security-privacy.html">Security and privacy</a> · Support: <a href="mailto:qiao79733767@163.com">qiao79733767@163.com</a></p>
+
+</article>
+</main>
+<footer class="site"><div class="wrap">
+  <p>Otter Ledger（水獭账本） public documentation. This site does not contain application source code.</p>
+  <p>Ledger data is stored locally in browser IndexedDB and is not uploaded to our servers; on-chain transaction sync and fiat rate lookups connect to third-party RPC and price APIs.</p>
+  <p><a href="https://otter-books-app.apps.grok.bot/security">Security</a> · <a href="https://otter-books-app.apps.grok.bot/privacy">Privacy</a> · <a href="https://otter-books-app.apps.grok.bot/terms">Terms</a> · <a href="mailto:qiao79733767@163.com">qiao79733767@163.com</a> · <a href="../">Docs home</a></p>
+</div></footer>
+</body>
+</html>
