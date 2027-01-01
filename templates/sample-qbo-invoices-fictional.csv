@@ -1,0 +1,4 @@
+﻿*InvoiceNo,*Customer,*InvoiceDate,*DueDate,Terms,Location,Memo,Item(Product/Service),ItemDescription,ItemQuantity,ItemRate,*ItemAmount,ItemTaxCode,ItemTaxAmount,Currency
+EX-INV-1001,Example Client Northwind Studio (Fictional),01/08/2026,01/22/2026,Net 14,,Example / Fictional Sample Data. USDC invoice on Base.,Consulting,Example / Fictional Sample Data - design sprint,1,1200.00,1200.00,,,USD
+EX-INV-1002,Example Client Harbor Notes LLC (Fictional),02/03/2026,02/17/2026,Net 14,,Example / Fictional Sample Data. USDT invoice on Solana. Partial payment later.,Editing,Example / Fictional Sample Data - manuscript edit,1,800.00,800.00,,,USD
+EX-INV-1003,Example Client Pine Workshop (Fictional),03/12/2026,03/26/2026,Net 14,,Example / Fictional Sample Data. USDC invoice on Arbitrum.,Development,Example / Fictional Sample Data - landing page,1,450.00,450.00,,,USD

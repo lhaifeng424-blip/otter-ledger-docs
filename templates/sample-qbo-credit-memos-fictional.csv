@@ -1,0 +1,3 @@
+﻿*CreditMemoNo,*Customer,*CreditMemoDate,Memo,Item(Product/Service),ItemDescription,ItemQuantity,ItemRate,*ItemAmount,Currency
+EX-CM-2001,Example Client Harbor Notes LLC (Fictional),02/20/2026,Example / Fictional Sample Data. Credit memo for an agreed reduction. Not a real refund.,Editing,Example / Fictional Sample Data - scope reduction,1,50.00,50.00,USD
+EX-CM-2002,Example Client Pine Workshop (Fictional),03/28/2026,Example / Fictional Sample Data. Credit memo kept separate from invoices.,Development,Example / Fictional Sample Data - billing correction,1,25.00,25.00,USD
