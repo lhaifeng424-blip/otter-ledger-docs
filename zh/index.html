@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>水獭账本公开文档 | USDC/USDT 开票与对账指南</title>
+  <meta name="description" content="水獭账本公开文档：面向自由职业者的本地优先 USDC/USDT 发票核对，支持 Base、Ethereum、Arbitrum、Optimism、Polygon 与 Solana。">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://lhaifeng424-blip.github.io/otter-ledger-docs/zh/">
+  <link rel="alternate" hreflang="en" href="https://lhaifeng424-blip.github.io/otter-ledger-docs/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://lhaifeng424-blip.github.io/otter-ledger-docs/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://lhaifeng424-blip.github.io/otter-ledger-docs/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Otter Ledger Docs">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="水獭账本公开文档 | USDC/USDT 开票与对账指南">
+  <meta property="og:description" content="水獭账本公开文档：面向自由职业者的本地优先 USDC/USDT 发票核对，支持 Base、Ethereum、Arbitrum、Optimism、Polygon 与 Solana。">
+  <meta property="og:url" content="https://lhaifeng424-blip.github.io/otter-ledger-docs/zh/">
+  <meta property="og:image" content="https://otter-books-app.apps.grok.bot/otter-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="水獭账本公开文档 | USDC/USDT 开票与对账指南">
+  <meta name="twitter:description" content="水獭账本公开文档：面向自由职业者的本地优先 USDC/USDT 发票核对，支持 Base、Ethereum、Arbitrum、Optimism、Polygon 与 Solana。">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap brand">
+  <strong><a href="../zh/">水獭账本公开文档</a></strong>
+  <nav>
+    <a href="../">English</a>
+    <a href="../guides/usdc-invoicing.html">开票指南</a>
+    <a href="../guides/qbo-xero-reconciliation.html">对账导出</a>
+    <a href="../guides/security-privacy.html">安全与隐私</a>
+    <a href="https://otter-books-app.apps.grok.bot">打开应用</a>
+  </nav>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <h1>水獭账本（Otter Ledger）公开文档</h1>
+    <p class="lede">给用 USDC 或 USDT 收款的自由职业者：把多链到账与发票核对，并导出给自己或会计使用的记录。</p>
+    <div class="actions">
+      <a class="btn" href="https://otter-books-app.apps.grok.bot">打开水獭账本</a>
+      <a class="btn secondary" href="../">English</a>
+    </div>
+  </section>
+  <p class="note">本站是官方公开文档。水獭账本本身是闭源网页应用。这里只发布说明和示例模板，不包含应用源码。</p>
+  <section>
+    <h2>产品要点</h2>
+    <ul class="clean">
+      <li>本地优先网页应用，可安装为 PWA，也可使用浏览器扩展。</li>
+      <li>支持 Base、Ethereum、Arbitrum、Optimism、Polygon、Solana 上的 USDC 与 USDT。</li>
+      <li>免费：演示沙盒，以及 3 张正式发票。</li>
+      <li>Pro 终身版：一次性 5.99 USDC，在 Base 链支付。售出不退。</li>
+      <li>激活 Pro 时，付款的 EOA 钱包签署链下 personal_sign 消息，并提供 Base 交易哈希。</li>
+      <li>可导出带内置中日韩字体的 PDF 发票、QuickBooks Online 与 Xero 的 CSV、Excel，以及年度税务 ZIP。</li>
+      <li>税务年度时区可配置 IANA 时区，默认 UTC，可选 America/New_York、Asia/Shanghai、Europe/Berlin 等。</li>
+      <li>多标签页同时写入时使用并发写锁。</li>
+    </ul>
+  </section>
+  <section>
+    <h2>指南</h2>
+    <ul class="clean">
+      <li><a href="../guides/usdc-invoicing.html">USDC / USDT 开票指南</a>（英文页面）· <a href="../guides/usdc-invoicing-guide.md">Markdown</a></li>
+      <li><a href="../guides/qbo-xero-reconciliation.html">QuickBooks Online 与 Xero 对账</a>（英文页面）· <a href="../guides/qbo-xero-reconciliation.md">Markdown</a></li>
+      <li><a href="../guides/security-privacy.html">安全与隐私</a>（英文页面）· <a href="../guides/security-and-privacy.md">Markdown</a></li>
+    </ul>
+  </section>
+  <section>
+    <h2>虚构示例 CSV</h2>
+    <p class="note fictional"><strong>Example / Fictional Sample Data.</strong> 以下文件均为虚构示例，不是真实客户或真实付款。</p>
+    <ul class="clean">
+      <li><a href="../templates/sample-qbo-invoices-fictional.csv">QuickBooks Online 发票示例</a></li>
+      <li><a href="../templates/sample-qbo-credit-memos-fictional.csv">QuickBooks Online 贷项通知单示例</a></li>
+      <li><a href="../templates/sample-xero-invoices-fictional.csv">Xero 销售发票示例</a></li>
+    </ul>
+  </section>
+  <section>
+    <h2>隐私</h2>
+    <p>账本数据保存在浏览器本地 IndexedDB，不上传至我们的服务器；链上交易同步与法币汇率查询会连接第三方 RPC 与价格接口。</p>
+    <p>请定期导出加密备份。清除浏览器数据可能导致本地账本丢失。</p>
+    <p>支持邮箱：<a href="mailto:qiao79733767@163.com">qiao79733767@163.com</a></p>
+  </section>
+</main>
+<footer class="site"><div class="wrap">
+  <p>Otter Ledger（水獭账本） public documentation. This site does not contain application source code.</p>
+  <p>Ledger data is stored locally in browser IndexedDB and is not uploaded to our servers; on-chain transaction sync and fiat rate lookups connect to third-party RPC and price APIs.</p>
+  <p><a href="https://otter-books-app.apps.grok.bot/security">Security</a> · <a href="https://otter-books-app.apps.grok.bot/privacy">Privacy</a> · <a href="https://otter-books-app.apps.grok.bot/terms">Terms</a> · <a href="mailto:qiao79733767@163.com">qiao79733767@163.com</a> · <a href="../">Docs home</a></p>
+</div></footer>
+</body>
+</html>
